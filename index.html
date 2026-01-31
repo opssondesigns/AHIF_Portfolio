@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opeyemi Osinaike - AHIF 2026 Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-top: -80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CV Sections */
+        .cv-section {
+            margin-bottom: 50px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        /* Experience Cards */
+        .experience-item {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .company {
+            font-size: 1.1rem;
+            color: #667eea;
+            margin-top: 5px;
+        }
+
+        .date {
+            color: #666;
+            font-style: italic;
+        }
+
+        .experience-item ul {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+
+        .experience-item li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* Education */
+        .education-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .degree {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .university {
+            font-size: 1.1rem;
+            color: #667eea;
+            margin-top: 5px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .cert-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Contact Info */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .contact-item a:hover {
+            transform: scale(1.05);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Cover Letter / Questions Content */
+        .content-page {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            line-height: 1.8;
+        }
+
+        .content-page p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 30px;
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .content-page {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">Opeyemi Osinaike</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a class="active" onclick="showPage('cv')">About Me/CV</a></li>
+                <li><a onclick="showPage('cover-letter')">Cover Letter</a></li>
+                <li><a onclick="showPage('question1')">Why AHIF?</a></li>
+                <li><a onclick="showPage('question2')">Problem Focus</a></li>
+                <li><a onclick="showPage('question3')">Fellowship Goals</a></li>
+                <li><a onclick="showPage('question4')">Unique Value</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CV Page -->
+    <div id="cv" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Opeyemi Osinaike</h1>
+            <p class="subtitle">Health Information Professional | AI/ML Engineer | AHIF 2026 Candidate</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">7+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Certifications</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Major Projects</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- About -->
+            <div class="cv-section">
+                <h2 class="section-title">About Me</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    I am a health systems professional working at the intersection of data, policy, and
+                    implementation in Nigeria. My career goal is to leverage expertise in software engineering, machine
+                    learning, artificial intelligence, and big data technologies to develop cutting-edge innovative
+                    solutions in healthcare, with a commitment to building future-focused, equity-driven health systems.
+                </p>
+            </div>
+
+            <!-- Education -->
+            <div class="cv-section">
+                <h2 class="section-title">Education</h2>
+                <div class="education-item">
+                    <div class="degree">M.Sc. in Big Data Technologies</div>
+                    <div class="university">University of East London, London, United Kingdom</div>
+                    <div class="date">June 2021 – Dec 2023 | GPA: 68%</div>
+                    <p style="margin-top: 10px;"><strong>Coursework:</strong> Security Management, Big Data Analytics,
+                        Machine Learning, Cloud Computing</p>
+                </div>
+                <div class="education-item">
+                    <div class="degree">Bachelor of Technology in Computer Engineering (Second Class Upper)</div>
+                    <div class="university">Ladoke Akintola University of Technology, Oyo, Nigeria</div>
+                    <div class="date">Feb 2010 - Dec 2015 | GPA: 4.29/5.0</div>
+                    <p style="margin-top: 10px;"><strong>Relevant Coursework:</strong> Computer Programming, Artificial
+                        Intelligence, Expert Systems, Engineering Analysis, Mathematics, Engineering Statistics</p>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="cv-section">
+                <h2 class="section-title">Professional Experience</h2>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="job-title">Health Information Software Engineer Specialist</div>
+                            <div class="company">APIN Public Health Initiative (PHIS3 Project)</div>
+                        </div>
+                        <div class="date">June 2022 - Present</div>
+                    </div>
+                    <ul>
+                        <li>Collaborated with cross-functional teams to develop and implement the National Data
+                            Repository (NDR), a centralized platform housing de-identified national patient-level HIV
+                            treatment data</li>
+                        <li>Designed and built the Patient Information Management System (PIMS) for accurate patient
+                            deduplication across all health facilities in Nigeria</li>
+                        <li>Deployed predictive models for patient retention and treatment continuity using machine
+                            learning techniques to enhance public health interventions</li>
+                        <li>Spearheaded end-to-end development of Survey Information Management System (SIMS), improving
+                            ART Impact Survey data collection efficiency by 40% and reporting accuracy by 35%</li>
+                        <li>Designed data solutions powering National Analytics Workspace (NAWS) using Apache Superset
+                            and BI tools, enhancing transparency, program monitoring, and decision-making</li>
+                        <li>Optimized database performance for large-scale health datasets using relational (SQL Server,
+                            PostgreSQL) and NoSQL databases</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="job-title">Senior Associate Database and Software Development</div>
+                            <div class="company">Centre for Integrated Health Programs (CIHP)</div>
+                        </div>
+                        <div class="date">May 2018 - June 2022</div>
+                    </div>
+                    <ul>
+                        <li>Built self-service mobile app simplifying access to ART services from any location,
+                            increasing engagement in HIV care and treatment (React Native and C# .NET Core)</li>
+                        <li>Led development of Clinical Data Repository (CDR) housing de-identified patient-level data
+                            across multiple states, improving health outcomes by 65%</li>
+                        <li>Achieved 100% data concurrence in complete migration from Legacy EMR (PWIS) to National EMR
+                            (NigeriaMRS) by developing data migrator Windows application</li>
+                        <li>Engineered automated data cleaning and validation tool using Python, improving data quality
+                            for key program indicators by 42%</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="job-title">Coding Instructor</div>
+                            <div class="company">Aptech Computer Education</div>
+                        </div>
+                        <div class="date">Oct 2017 – May 2018</div>
+                    </div>
+                    <ul>
+                        <li>Created structured lesson plans catering to different learning paces and developed hands-on
+                            projects for practical learning</li>
+                        <li>Delivered engaging lessons on programming concepts and best practices</li>
+                        <li>Provided one-on-one assistance and step-by-step guidance on coding techniques and debugging
+                        </li>
+                        <li>Ensured positive and inclusive learning environment encouraging collaboration and teamwork
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Technical Skills -->
+            <div class="cv-section">
+                <h2 class="section-title">Technical Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Software & Data Engineering</h3>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">Building robust, scalable data
+                            pipelines and software solutions</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Artificial Intelligence & Machine Learning</h3>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">Developing predictive models
+                            and intelligent systems</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Big Data Analytics</h3>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">Processing and analyzing
+                            large-scale healthcare datasets</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Cloud Engineering (DevOps)</h3>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">Deploying and managing cloud
+                            infrastructure</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Summary -->
+            <div class="cv-section">
+                <h2 class="section-title">Technology Summary</h2>
+
+                <div
+                    style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 20px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px; font-size: 1.3rem;">💻 Language Stack</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Vue</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">REACT</span>
+                        <span class="skill-tag">C#.NET</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">NoSQL</span>
+                        <span class="skill-tag">R</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">HiveQL</span>
+                        <span class="skill-tag">PySpark</span>
+                    </div>
+                </div>
+
+                <div
+                    style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                    <h3 style="color: #764ba2; margin-bottom: 15px; font-size: 1.3rem;">🛠️ Development Tools &
+                        Environments</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Visual Studio/Code</span>
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">MySQL Workbench</span>
+                        <span class="skill-tag">PgAdmin</span>
+                        <span class="skill-tag">GitHub/GitLab</span>
+                        <span class="skill-tag">Apache Spark</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Azure</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Superset</span>
+                        <span class="skill-tag">PowerBI</span>
+                        <span class="skill-tag">R Studio</span>
+                        <span class="skill-tag">Jupyter Notebook</span>
+                        <span class="skill-tag">Apache Hadoop</span>
+                        <span class="skill-tag">HBase</span>
+                        <span class="skill-tag">Cloudera</span>
+                        <span class="skill-tag">Google Colab</span>
+                        <span class="skill-tag">CSPro</span>
+                        <span class="skill-tag">ODK Collect</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="cv-section">
+                <h2 class="section-title">Professional Certifications</h2>
+                <div class="cert-grid">
+                    <div class="cert-item">📊 Epiverse Data Science Training for Africa (Data.Org & Applied Epi)</div>
+                    <div class="cert-item">🧠 Deep Learning Specialization (Coursera – DeepLearning.AI)</div>
+                    <div class="cert-item">💻 Programming for Data Science with Python (Udacity)</div>
+                    <div class="cert-item">🏥 Health Informatics on FHIR (Coursera – Georgia Tech)</div>
+                    <div class="cert-item">📈 Business Analysis and Informatics (Digital Bridge Institute)</div>
+                    <div class="cert-item">🗃️ Database and SQL for Data Science (Coursera – IBM)</div>
+                    <div class="cert-item">📋 Project Management Professional (PMP)</div>
+                    <div class="cert-item">🔍 Querying Data with Transact-SQL (New Horizons)</div>
+                    <div class="cert-item">☁️ SAP HANA Software Development (OpenSAP)</div>
+                    <div class="cert-item">🌱 Sustainability Through Digital Transformation (OpenSAP)</div>
+                    <div class="cert-item">🔗 Digital Transformation Across the Extended Supply Chain (OpenSAP)</div>
+                    <div class="cert-item">👥 The Impact of Digitization on Leadership and Work (OpenSAP)</div>
+                </div>
+            </div>
+
+            <!-- Conferences  -->
+            <div class="cv-section">
+                <h2 class="section-title">Conferences & Professional Engagements</h2>
+                <div
+                    style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                    <div style="display: grid; gap: 15px;">
+                        <div
+                            style="padding: 15px; border-left: 4px solid #667eea; background: #f8f9fa; border-radius: 5px;">
+                            <strong>🌍 OpenMRS Implementers Conference</strong> - Nigeria (2023)
+                        </div>
+                        <div
+                            style="padding: 15px; border-left: 4px solid #764ba2; background: #f8f9fa; border-radius: 5px;">
+                            <strong>📊 Informatics for Leadership Conference</strong> - Malawi (2022)
+                        </div>
+                        <div
+                            style="padding: 15px; border-left: 4px solid #667eea; background: #f8f9fa; border-radius: 5px;">
+                            <strong>🌍 OpenMRS Implementers Conference</strong> - Mozambique (2019)
+                        </div>
+                        <div
+                            style="padding: 15px; border-left: 4px solid #764ba2; background: #f8f9fa; border-radius: 5px;">
+                            <strong>💻 OpenMRS Boot Camp</strong> - Organized by Centre for Disease Control Nigeria
+                            (2019)
+                        </div>
+                        <div
+                            style="padding: 15px; border-left: 4px solid #667eea; background: #f8f9fa; border-radius: 5px;">
+                            <strong>🏥 Growing Expertise in E-Health Knowledge and Skills (GEEKS 2018)</strong> -
+                            Organized by US and China Centre for Disease Control
+                        </div>
+                        <div
+                            style="padding: 15px; border-left: 4px solid #764ba2; background: #f8f9fa; border-radius: 5px;">
+                            <strong>📱 Sixth International Conference on Mobile e-Services and Design Thinking</strong>
+                            (2015)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Systems Coalitions -->
+            <div class="cv-section">
+                <h2 class="section-title">Health Systems Coalitions & Networks</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px;">
+                    Beyond my core duties, I am an active contributor to several global and national communities of
+                    practice, ensuring that HIV systems in Nigeria align with international standards.
+                </p>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>🏥 OpenMRS Community</h3>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">Having participated in their
+                            international conferences in Mozambique and Nigeria, my contribution focuses on customizing
+                            EMRs and improving interoperability for HIV programs.</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>📊 DHIS2 Global Community</h3>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">I engage with this network to
+                            share insights on advanced analytics and reporting dashboards, specifically focused on
+                            streamlining PEPFAR indicators and national HIV monitoring.</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>🔗 OpenHIE Community</h3>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">As a participant, I contribute
+                            to technical discussions on health information exchange, interoperability standards, and
+                            strategies to connect disparate health systems for improved continuity of care.</p>
+                    </div>
+                    <div class="skill-category">
+                        <h3>NG-FHIR (Nigeria FHIR Implementation Group)</h3>
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">Locally, I collaborate on
+                            adopting HL7 FHIR standards. My work here is dedicated to improving national-level data
+                            exchange by creating seamless integrations between EMRs and other HIV data platforms.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="cv-section">
+                <h2 class="section-title">Contact Information</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div style="font-size: 2rem;">📧</div>
+                        <div><a href="mailto:osinaikeomoniyi@gmail.com">osinaikeomoniyi@gmail.com</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <div style="font-size: 2rem;">📱</div>
+                        <div>(+234)7066089347</div>
+                    </div>
+                    <div class="contact-item">
+                        <div style="font-size: 2rem;">💼</div>
+                        <div><a href="https://www.linkedin.com/in/osinaike-opeyemi/" target="_blank">LinkedIn
+                                Profile</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <div style="font-size: 2rem;">📍</div>
+                        <div>Abuja, Nigeria</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cover Letter Page -->
+    <div id="cover-letter" class="page">
+        <div class="hero">
+            <h1>Cover Letter</h1>
+            <p class="subtitle">Africa Healthcare Innovation Fellowship (AHIF) 2026</p>
+        </div>
+
+        <div class="container">
+            <div class="content-page">
+                <p style="text-align: right; margin-bottom: 40px;">
+                    <strong>January 31, 2026</strong>
+                </p>
+
+                <p><strong>Dear AHIF Selection Committee,</strong></p>
+
+                <p>I am writing to express my strong interest in joining the Africa Healthcare Innovation Fellowship (AHIF) 2026 cohort. As a health systems professional working at the intersection of data, technology, policy, and implementation in Nigeria, I am deeply motivated by AHIF's mission to equip young African professionals with the skills and networks needed to design, test, and scale context-relevant healthcare solutions.</p>
+
+                <p>I currently work on the Public Health Information Surveillance Solutions and Systems (PHIS3) project at APIN Public Health Initiative, a CDC-funded initiative that supports Nigeria's national HIV program through health information systems strengthening, data quality improvement, and evidence-informed decision-making. In this role, I collaborate closely with government stakeholders, clinicians, implementing partners, and policymakers to translate routine health data into actionable insights for program monitoring, service delivery optimization, and accountability.</p>
+
+                <p>My professional journey has exposed me to persistent challenges that characterize health systems across Africa: fragmented digital infrastructure, limited interoperability between health information systems, data quality issues, workforce capacity constraints, and the difficulty of translating data into meaningful action at the point of care. These experiences have strengthened my commitment to health systems strengthening that is equity-driven, locally grounded, and sustainable.</p>
+
+                <div class="highlight-box">
+                    <h3>Core Insight from My Work</h3>
+                    <p><strong>Health system performance is not determined by technology alone, but by how effectively we design solutions that align with local contexts, build trust among stakeholders, and empower frontline workers and communities.</strong></p>
+                </div>
+
+                <p>What draws me most to AHIF is its field-based, hands-on approach to innovation. Unlike many programs that emphasize theoretical frameworks, AHIF places fellows directly within real health systems to work on real problems. This aligns perfectly with my belief that sustainable healthcare innovation must emerge from deep engagement with the contexts in which solutions will be implemented. I am particularly excited about the opportunity to collaborate across countries and disciplines, learn from diverse African health systems, and contribute my technical expertise while gaining new perspectives on innovation, design thinking, and systems-level problem-solving.</p>
+
+                <p>Beyond professional development, I am committed to contributing actively to the AHIF community. I bring experience from frontline health system implementation, strong technical capabilities in software engineering and data analytics, and a collaborative mindset shaped by years of working across multidisciplinary teams. I am eager to share knowledge, support fellow fellows, and remain engaged with the AHIF network beyond the 2026 cohort.</p>
+
+                <p>I believe AHIF represents more than a fellowship, it is a movement to cultivate the next generation of African health leaders who understand that meaningful innovation requires both technical excellence and deep contextual understanding. I would be honored to join this community and contribute to building more resilient, equitable, and people-centered health systems across Africa.</p>
+
+                <p><strong>Thank you for considering my application.</strong></p>
+
+                <p style="margin-top: 40px;"><em>Sincerely,<br>Opeyemi Osinaike.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question 1: Why are you applying for AHIF? -->
+    <div id="question1" class="page">
+        <div class="hero">
+            <h1>Why Are You Applying for AHIF?</h1>
+            <p class="subtitle">My Motivation for the Africa Healthcare Innovation Fellowship</p>
+        </div>
+
+        <div class="container">
+            <div class="content-page">
+                <p>I am applying for the Africa Healthcare Innovation Fellowship (AHIF) because I believe it offers a unique and transformative opportunity to develop the skills, networks, and practical experience needed to design and scale sustainable healthcare solutions across Africa. After over seven years working in Nigeria's health system, I have come to understand that effective healthcare innovation requires more than technical expertise, it demands deep contextual understanding, collaborative problem-solving, and the ability to navigate complex stakeholder ecosystems.</p>
+
+                <div class="highlight-box">
+                    <h3>What Makes AHIF Different</h3>
+                    <p>AHIF's field-based, hands-on approach distinguishes it from traditional training programs. Rather than focusing solely on theoretical frameworks, AHIF places fellows directly within real health systems to work on actual problems alongside health facilities, communities, policymakers, and innovation hubs. This practical orientation aligns perfectly with how I believe sustainable change happens in healthcare.</p>
+                </div>
+
+                <p>Throughout my career, I have developed strong technical capabilities in software engineering, machine learning, and health information systems. I have built national-scale platforms like the National Data Repository (NDR) and Patient Information Management System (PIMS), deployed predictive models for patient retention, and designed data solutions that support evidence-based decision-making. However, I recognize that technical skills alone are insufficient for driving systems-level transformation.</p>
+
+                <p>AHIF offers exactly what I seek at this stage of my career: structured training in innovation methodologies, design thinking, and systems-level problem-solving; exposure to diverse African health contexts and cross-country collaboration opportunities; mentorship from experienced professionals across health, policy, and innovation ecosystems; and a supportive community of innovators committed to addressing Africa's healthcare challenges with context-relevant solutions.</p>
+
+                <p>I am particularly drawn to AHIF's emphasis on developing not just innovators, but leaders who understand systems, context, and people. The fellowship's focus on identifying problems, validating solutions, and understanding pathways to scale reflects the reality that successful healthcare innovation is as much about implementation science as it is about technology.</p>
+
+                <div class="highlight-box">
+                    <h3>My Commitment</h3>
+                    <p>Beyond personal development, I am motivated to contribute actively to the AHIF community. I bring frontline implementation experience, technical expertise in digital health and data systems, and a collaborative mindset shaped by years of working across multidisciplinary teams. I am eager to share knowledge, learn from my peers, and remain engaged with the AHIF network long after the fellowship concludes.</p>
+                </div>
+
+                <p>Ultimately, I am applying for AHIF because I want to be part of a movement to build more resilient, equitable, and people-centered health systems across Africa. I believe AHIF represents an investment not just in individuals, but in the collective capacity of African health professionals to lead the transformation our systems urgently need.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question 2: What specific problem in healthcare are you most interested in working on? -->
+    <div id="question2" class="page">
+        <div class="hero">
+            <h1>Problem Focus</h1>
+            <p class="subtitle">What specific problem in healthcare are you most interested in working on?</p>
+        </div>
+
+        <div class="container">
+            <div class="content-page">
+                <p>The specific problem I am most interested in working on is <strong>the fragmentation and poor interoperability of digital health systems in Africa, and how this undermines continuity of care, data-driven decision-making, and equitable access to health services.</strong></p>
+
+                <div class="highlight-box">
+                    <h3>Why This Problem Matters</h3>
+                    <p>Across Africa, health systems are investing heavily in digital health technologies, electronic medical records, health management information systems, mobile health applications, and data analytics platforms. However, these systems often operate in silos, unable to communicate with each other or share critical patient information across care settings. This fragmentation creates cascading problems that directly affect patient outcomes and system efficiency.</p>
+                </div>
+
+                <p>In my work supporting Nigeria's national HIV program, I have witnessed firsthand how fragmented systems create barriers to care. Patients moving between facilities often face redundant tests, incomplete medical histories, and treatment delays because their data cannot follow them. Program managers struggle to get a complete picture of service delivery because data exists in disconnected systems. Policymakers make decisions based on incomplete information because integrating data from multiple sources is technically challenging and resource-intensive.</p>
+
+                <p><strong>The human cost of this fragmentation is significant.</strong> Patients experience care that feels disconnected and inefficient. Health workers face duplicative documentation burdens that take time away from patient care. Public health programs lose patients to follow-up because there is no reliable way to track individuals across facilities and over time.</p>
+
+                <p>While technical solutions like Health Information Exchange (HIE) frameworks and interoperability standards (such as HL7 FHIR) exist, implementing these solutions in resource-constrained African contexts presents unique challenges. These include limited technical capacity among health workers, competing priorities within health systems, fragmented governance structures, lack of sustainable financing mechanisms, and limited local ownership of digital health strategies.</p>
+
+                <div class="highlight-box">
+                    <h3>My Approach to This Problem</h3>
+                    <p>I believe addressing health system interoperability requires more than just deploying better technology. It requires rethinking how we design, govern, and sustain digital health systems to ensure they serve the needs of patients and frontline workers, not just technical or administrative priorities.</p>
+                </div>
+
+                <p>Through AHIF, I hope to develop deeper competencies in human-centered design, implementation science, and stakeholder engagement that will enable me to contribute more effectively to solving this problem. I am particularly interested in exploring how to design interoperability solutions that are not only technically sound but also contextually appropriate, sustainable, and trusted by the people who will use them.</p>
+
+                <p>This problem connects directly to my long-term career goal: to build future-focused, equity-driven health information systems that strengthen rather than fragment care delivery, and that ensure all patients, regardless of where they seek care, have access to high-quality, coordinated health services.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question 3: What do you hope to gain from this fellowship? -->
+    <div id="question3" class="page">
+        <div class="hero">
+            <h1>Fellowship Goals</h1>
+            <p class="subtitle">What do you hope to gain from this fellowship?</p>
+        </div>
+
+        <div class="container">
+            <div class="content-page">
+                <p>Through the Africa Healthcare Innovation Fellowship, I hope to gain a comprehensive set of skills, experiences, and connections that will enable me to become a more effective health systems innovator and leader. My goals for the fellowship span four interconnected areas:</p>
+
+                <div style="margin-top: 30px; display: grid; gap: 25px;">
+                    <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 25px; border-radius: 12px;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">1. Structured Innovation and Design Competencies</h3>
+                        <p>While I have strong technical capabilities, I recognize that translating technical solutions into sustainable innovations requires different skills. Through AHIF, I hope to gain practical expertise in human-centered design methodologies, systems thinking approaches to complex health challenges, implementation science frameworks for testing and scaling solutions, and stakeholder engagement strategies that build trust and ownership.</p>
+                        <p style="margin-top: 15px;">I want to move beyond building tools to understanding how to design interventions that address root causes, fit within existing workflows, and create lasting value for users and beneficiaries.</p>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 25px; border-radius: 12px;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">2. Cross-Country Learning and Comparative Insights</h3>
+                        <p>My experience has been concentrated in Nigeria's health system. Through AHIF's cross-country collaboration model, I hope to gain exposure to how different African health systems approach similar challenges, learn from successful innovations implemented in other contexts, understand policy and governance structures that enable or constrain innovation, and develop the ability to translate lessons from one context to another while respecting local realities.</p>
+                        <p style="margin-top: 15px;">I believe this comparative perspective will strengthen my ability to design solutions that are both locally relevant and potentially adaptable across contexts.</p>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 25px; border-radius: 12px;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">3. Strategic Networks and Mentorship</h3>
+                        <p>Healthcare innovation requires collaboration across disciplines, sectors, and geographies. Through AHIF, I hope to build meaningful relationships with fellow fellows working on diverse health challenges across Africa, mentors and advisors who can provide guidance on career development and strategic decision-making, connections with policymakers, implementing organizations, and innovation hubs that could enable future collaborations, and access to a sustained community of practice beyond the fellowship period.</p>
+                        <p style="margin-top: 15px;">I view these relationships not as transactional networking, but as the foundation for long-term collaborative problem-solving.</p>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); padding: 25px; border-radius: 12px;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">4. Validated Experience and Recognition</h3>
+                        <p>The AHIF certification represents more than a credential, it validates a specific approach to healthcare innovation that is grounded in real-world implementation. I hope this recognition will create opportunities to engage more effectively with policymakers, donors, and implementing partners, strengthen my ability to advocate for systems-level changes, position me to contribute to national and regional digital health strategies, and open pathways to leadership roles where I can influence health system transformation at scale.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>Beyond Personal Development</h3>
+                    <p>Ultimately, what I hope to gain from AHIF is not just individual advancement, but the capacity to contribute more meaningfully to building resilient, equitable, and people-centered health systems across Africa. I want to emerge from the fellowship with clearer vision about how to translate technical expertise into systems-level impact, deeper understanding of the policy, governance, and stakeholder dynamics that enable or constrain innovation, stronger ability to design and communicate solutions that resonate with diverse audiences, and sustained connections with a community committed to the same mission.</p>
+                </div>
+
+                <p>These gains will enable me to transition from being a skilled implementer to a strategic innovator and advocate who can influence how health systems leverage technology, and data to serve the needs of all people, especially those most vulnerable and underserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question 4: What unique perspective or value will you bring to this cohort? -->
+    <div id="question4" class="page">
+        <div class="hero">
+            <h1>Unique Value</h1>
+            <p class="subtitle">What unique perspective or value will you bring to this cohort?</p>
+        </div>
+
+        <div class="container">
+            <div class="content-page">
+                <p>I will bring to the AHIF 2026 cohort a distinctive combination of deep technical expertise, frontline implementation experience, and a systems-oriented perspective shaped by years of working at the intersection of technology, policy, and service delivery within Nigeria's public health system. My unique value lies in several interconnected areas:</p>
+
+                <div style="margin-top: 30px; display: grid; gap: 25px;">
+                    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid #667eea;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">Technical Depth in Digital Health and Data Systems</h3>
+                        <p>I bring substantial technical expertise in software engineering, machine learning, big data analytics, and health information systems architecture. I have designed and deployed national-scale platforms including the National Data Repository (NDR), Patient Information Management System (PIMS), and Survey Information Management System (SIMS). I have developed and deployed predictive models for patient retention and continuity. I have practical experience with health information exchange standards (HL7 FHIR) and interoperability frameworks.</p>
+                        <p style="margin-top: 15px;">This technical depth enables me to contribute substantively to discussions about digital health innovation, data governance, and the practical challenges of implementing technology solutions in resource-constrained settings. I can help fellow fellows understand what is technically feasible, what common implementation pitfalls to avoid, and how to design solutions that are both innovative and sustainable.</p>
+                    </div>
+
+                    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid #764ba2;">
+                        <h3 style="color: #764ba2; margin-bottom: 15px;">Real-World Implementation Experience in Complex Health Programs</h3>
+                        <p>Beyond technical skills, I bring lived experience navigating the messy realities of implementing innovation within a large, complex, and resource-constrained health system. I have worked across multiple levels of Nigeria's health system, from individual health facilities to state and national program management. I have collaborated with diverse stakeholders including government agencies, donors, implementing partners, clinicians, and data practitioners. I have experienced firsthand the challenges of data quality, system fragmentation, capacity constraints, and competing priorities that characterize many African health systems.</p>
+                        <p style="margin-top: 15px;">This experience gives me a grounded perspective on what it takes to move from idea to implementation to sustained impact. I can contribute practical insights about stakeholder engagement, change management, capacity building, and the political and institutional dynamics that shape whether innovations succeed or fail.</p>
+                    </div>
+
+                    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid #667eea;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">Systems Thinking and Cross-Sectoral Perspective</h3>
+                        <p>My work sits at the intersection of technology, clinical care, public health programming, and policy. This positioning has taught me to think systemically about how interventions in one part of the health system create ripple effects elsewhere. I understand how data flows (or fails to flow) through health systems, how decisions made at policy level affect frontline service delivery, how technology choices have human and organizational consequences, and how building sustainable solutions requires attention to governance, financing, and capacity alongside technical design.</p>
+                        <p style="margin-top: 15px;">I bring this systems orientation to collaborative problem-solving, helping to surface connections, identify leverage points, and anticipate unintended consequences.</p>
+                    </div>
+
+                    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid #764ba2;">
+                        <h3 style="color: #764ba2; margin-bottom: 15px;">Collaborative Mindset and Teaching Experience</h3>
+                        <p>I am deeply committed to collective learning and knowledge sharing. My experience as a coding instructor taught me how to break down complex technical concepts, adapt teaching to different learning styles, and create inclusive learning environments. Throughout my career, I have mentored junior colleagues, facilitated training sessions, and contributed to communities of practice including OpenMRS, DHIS2, OpenHIE, and NG-FHIR.</p>
+                        <p style="margin-top: 15px;">I see AHIF not just as an opportunity to learn, but as a space for mutual exchange. I am eager to share my technical expertise with fellows working on non-digital innovations, learn from fellows with different disciplinary backgrounds and country contexts, facilitate collaborative problem-solving sessions, and contribute to creating a supportive, inclusive cohort culture.</p>
+                    </div>
+
+                    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid #667eea;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">Commitment to Equity and Human-Centered Design</h3>
+                        <p>Working in Nigeria's HIV program has made me acutely aware of how health systems can either reduce or reinforce inequities. I bring a strong commitment to designing innovations that serve the most vulnerable and marginalized populations, centering the voices and experiences of frontline workers and patients in solution design, questioning whose needs are prioritized in technology development and deployment, and ensuring that efficiency gains do not come at the cost of equity or dignity.</p>
+                        <p style="margin-top: 15px;">This equity lens shapes how I approach innovation and will inform my contributions to cohort discussions and projects.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>In Summary</h3>
+                    <p>I bring to AHIF a rare combination of technical depth, implementation experience, and systems thinking that bridges the worlds of technology, policy, and frontline service delivery. I am committed to collaborative learning, knowledge sharing, and contributing to a cohort culture that is rigorous, supportive, and focused on creating lasting impact across Africa's health systems.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (event) {
+            const nav = document.querySelector('nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+
+            if (!nav.contains(event.target) && !menuBtn.contains(event.target)) {
+                document.getElementById('navLinks').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
